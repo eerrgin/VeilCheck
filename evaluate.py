@@ -1,6 +1,6 @@
 """Rule-level FP/FN evaluation for independently labelled VeilCheck test corpora."""
 from __future__ import annotations
-import argparse, json
+import argparse, csv, json
 from pathlib import Path
 from veilcheck import RULES, scan
 
@@ -44,8 +44,8 @@ def evaluate(corpus: Path, manifest_path: Path) -> dict:
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("corpus",type=Path); parser.add_argument("manifest",type=Path)
-    parser.add_argument("--output",type=Path,default=Path("veilcheck-evaluation.json"))
+    parser.add_argument("--output",type=Path,default=Path("veilcheck-evaluation.json"))\n    parser.add_argument("--csv-output",type=Path,default=Path("veilcheck-validation.csv"))
     args=parser.parse_args(); result=evaluate(args.corpus,args.manifest)
-    args.output.write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding="utf-8")
+    args.output.write_text(json.dumps(result,indent=2,ensure_ascii=False),encoding="utf-8")\n    provenance=json.loads(args.manifest.read_text(encoding="utf-8")).get("provenance","synthetic")\n    with args.csv_output.open("w",newline="",encoding="utf-8") as stream:\n        writer=csv.DictWriter(stream,fieldnames=["sample_id","expected","detected","provenance"]); writer.writeheader()\n        for case in result["cases"]:\n            expected=set(case["expected"]); detected=set(case["detected"])\n            for rule in (entry[0] for entry in RULES):\n                writer.writerow({"sample_id":case["case_id"]+":"+rule,"expected":str(rule in expected).lower(),"detected":str(rule in detected).lower(),"provenance":provenance})
     print(json.dumps({k:v for k,v in result.items() if k!="cases"},indent=2,ensure_ascii=False))
 if __name__=="__main__": main()
