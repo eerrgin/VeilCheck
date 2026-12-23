@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "id": "clean-project",
+      "path": "clean",
+      "expected": []
+    },
+    {
+      "id": "tls-disabled",
+      "path": "tls",
+      "expected": [
+        "TLS_VERIFY_DISABLED"
+      ]
+    },
+    {
+      "id": "debug-flag",
+      "path": "debug",
+      "expected": [
+        "DEBUG_ENABLED"
+      ]
+    },
+    {
+      "id": "shell-execution",
+      "path": "shell",
+      "expected": [
+        "SHELL_TRUE"
+      ]
+    },
+    {
+      "id": "secret-like-value",
+      "path": "secret",
+      "expected": [
+        "HARDCODED_SECRET_LIKE"
+      ]
+    },
+    {
+      "id": "private-key-marker",
+      "path": "private-key",
+      "expected": [
+        "PRIVATE_KEY_BLOCK"
+      ]
+    }
+  ]
+}
