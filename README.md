@@ -32,6 +32,7 @@ Run the included tests:
 
 ```bash
 python -m unittest discover -s tests -v
+python -m unittest test_evaluate -v
 ```
 
 ## Example findings
@@ -47,18 +48,14 @@ These checks can produce false positives and can miss real problems. Review the 
 
 VeilCheck is an original small educational utility assembled for defensive code review. Its rules are intentionally transparent and easy to extend. It does not claim to replace tools such as dedicated secret scanners, linters, or professional security review.
 
-## License
-
-MIT. See [LICENSE](LICENSE).
-
-
 ## Labelled false-positive / false-negative evaluation
 
-\`evaluate.py\` runs the real local \`scan()\` implementation against a labelled corpus and calculates TP/TN/FP/FN, precision, recall, false-positive rate and false-negative rate for each rule. The included \`evaluation-corpus/\` contains six deliberately labelled test fixtures: clean, TLS, debug, shell, secret-like value and private-key marker.
+`evaluate.py` runs the real local `scan()` implementation against a labelled corpus and calculates TP/TN/FP/FN, precision, recall, false-positive rate and false-negative rate for each rule. The included `evaluation-corpus/` contains six deliberately labelled test fixtures: clean, TLS, debug, shell, secret-like value and private-key marker.
 
-\`\`\`bash
+```bash
 python evaluate.py evaluation-corpus evaluation-corpus/manifest.json --output veilcheck-evaluation.json
-python -m unittest test_veilcheck test_evaluate -v
-\`\`\`
+python -m unittest discover -s tests -v
+python -m unittest test_evaluate -v
+```
 
 The evaluation unit is a case-rule pair. The fixture corpus checks known behaviours and regressions; it does not estimate production prevalence, prove the absence of vulnerabilities, or certify security. For operational rates, build a representative, independently reviewed corpus from authorized projects and retain adjudication notes for every label.
